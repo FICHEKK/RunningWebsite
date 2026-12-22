@@ -1,0 +1,4 @@
+# Secrets: never commit these
+.sync-key
+.garmin-login/
+__pycache__/
