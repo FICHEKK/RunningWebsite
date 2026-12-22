@@ -1,0 +1,72 @@
+{
+ "title": "5 km under 25:00",
+ "race": "2027-03-08",
+ "rules": [
+  [ "Easy means easy", "Slow enough to hold a conversation. Most kilometres should be easy, because that builds endurance."
+  ],
+  [ "Tests", "Expect about 26:30–27:00 on 10 January and 25:45–26:00 on 7 February. If the February test is slower than 26:30, about 25:30 is a more realistic goal for the race."
+  ],
+  [ "Adjusting pace", "If a test goes better than expected, move to the next block's paces early. If you can't hold a pace, slow down by 5–10 s/km."
+  ],
+  [ "Missed session", "Don't make it up, just carry on. If you miss a whole week, repeat the previous one."
+  ],
+  [ "Pain", "If something hurts for more than 2–3 days or changes your stride, take a break."
+  ],
+  [ "Winter", "No intervals on ice. A treadmill at 1% incline is a good replacement."
+  ]
+ ],
+ "sessions": [
+  { "date": "2026-12-08", "week": 1, "type": "int", "title": "6 × 400 m", "pace": "5:15", "km": 6.8, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "6 × 400 m at 5:15/km, with 90 s of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-10", "week": 1, "type": "thr", "title": "2 × 8 min threshold", "pace": "5:45", "km": 6.5, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "2 × 8 min at 5:45/km, with 2 min easy between",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-12", "week": 1, "type": "easy", "title": "30 min easy", "pace": "6:45–7:15", "km": 4.7, "optional": true, "steps": [  "30 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2026-12-13", "week": 1, "type": "long", "title": "6 km easy", "pace": "6:45–7:15", "km": 6, "optional": false, "steps": [  "6 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2026-12-15", "week": 2, "type": "int", "title": "8 × 400 m", "pace": "5:15", "km": 8.0, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "8 × 400 m at 5:15/km, with 90 s of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-17", "week": 2, "type": "thr", "title": "2 × 10 min threshold", "pace": "5:45", "km": 7.2, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "2 × 10 min at 5:45/km, with 2 min easy between",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-19", "week": 2, "type": "easy", "title": "30 min easy", "pace": "6:45–7:15", "km": 4.7, "optional": true, "steps": [  "30 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2026-12-20", "week": 2, "type": "long", "title": "7 km easy", "pace": "6:45–7:15", "km": 7, "optional": false, "steps": [  "7 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2026-12-22", "week": 3, "type": "int", "title": "4 × 800 m", "pace": "5:15", "km": 7.4, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "4 × 800 m at 5:15/km, with 2 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-24", "week": 3, "type": "thr", "title": "15 min threshold", "pace": "5:45", "km": 6.0, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "15 min without a break at 5:45/km",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-26", "week": 3, "type": "easy", "title": "35 min easy", "pace": "6:45–7:15", "km": 5.4, "optional": true, "steps": [  "35 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2026-12-27", "week": 3, "type": "long", "title": "7 km easy", "pace": "6:45–7:15", "km": 7, "optional": false, "steps": [  "7 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2026-12-29", "week": 4, "type": "int", "title": "5 × 800 m", "pace": "5:15", "km": 8.5, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "5 × 800 m at 5:15/km, with 2 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2026-12-31", "week": 4, "type": "thr", "title": "3 × 8 min threshold", "pace": "5:45", "km": 8.1, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "3 × 8 min at 5:45/km, with 2 min easy between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-02", "week": 4, "type": "easy", "title": "35 min easy", "pace": "6:45–7:15", "km": 5.4, "optional": true, "steps": [  "35 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-01-03", "week": 4, "type": "long", "title": "8 km easy", "pace": "6:45–7:15", "km": 8, "optional": false, "steps": [  "8 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-01-05", "week": 5, "type": "easy", "title": "30 min easy", "pace": "6:45–7:15", "km": 4.9, "optional": false, "steps": [  "30 min easy, at a pace where you can talk",  "6 strides of 20 s at the end" ] },
+  { "date": "2027-01-07", "week": 5, "type": "easy", "title": "25 min easy", "pace": "6:45–7:15", "km": 4.0, "optional": false, "steps": [  "25 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-01-09", "week": 5, "type": "easy", "title": "Rest or 20 min very easy", "pace": "6:45–7:15", "km": 2.7, "optional": true, "steps": [  "Rest or run 20 min very easy, whichever feels right before the test" ] },
+  { "date": "2027-01-10", "week": 5, "type": "race", "title": "5 km test", "pace": "5:15–5:25", "km": 8.2, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "5 km all out. Expected 26:30–27:00 (5:15–5:25/km)",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-12", "week": 6, "type": "int", "title": "5 × 800 m", "pace": "5:05", "km": 8.6, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "5 × 800 m at 5:05/km, with 2 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-14", "week": 6, "type": "thr", "title": "2 × 10 min threshold", "pace": "5:35", "km": 7.4, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "2 × 10 min at 5:35/km, with 2 min easy between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-16", "week": 6, "type": "easy", "title": "35 min easy", "pace": "6:35–7:05", "km": 5.5, "optional": true, "steps": [  "35 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-01-17", "week": 6, "type": "long", "title": "8 km easy", "pace": "6:35–7:05", "km": 8, "optional": false, "steps": [  "8 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-01-19", "week": 7, "type": "int", "title": "4 × 1 km", "pace": "5:05", "km": 8.6, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "4 × 1 km at 5:05/km, with 2:30 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-21", "week": 7, "type": "thr", "title": "20 min threshold", "pace": "5:35", "km": 7.1, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "20 min without a break at 5:35/km",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-23", "week": 7, "type": "easy", "title": "35 min easy", "pace": "6:35–7:05", "km": 5.5, "optional": true, "steps": [  "35 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-01-24", "week": 7, "type": "long", "title": "9 km easy", "pace": "6:35–7:05", "km": 9, "optional": false, "steps": [  "9 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-01-26", "week": 8, "type": "int", "title": "6 × 800 m", "pace": "5:05", "km": 9.7, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "6 × 800 m at 5:05/km, with 2 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-28", "week": 8, "type": "thr", "title": "2 × 12 min threshold", "pace": "5:35", "km": 8.1, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "2 × 12 min at 5:35/km, with 2 min easy between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-01-30", "week": 8, "type": "easy", "title": "40 min easy", "pace": "6:35–7:05", "km": 6.3, "optional": true, "steps": [  "40 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-01-31", "week": 8, "type": "long", "title": "10 km easy", "pace": "6:35–7:05", "km": 10, "optional": false, "steps": [  "10 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-02-02", "week": 9, "type": "int", "title": "4 × 400 m", "pace": "5:05", "km": 5.6, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "4 × 400 m at 5:05/km, with 90 s of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-04", "week": 9, "type": "easy", "title": "25 min easy", "pace": "6:35–7:05", "km": 4.1, "optional": false, "steps": [  "25 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-02-06", "week": 9, "type": "easy", "title": "Rest or 20 min very easy", "pace": "6:35–7:05", "km": 2.7, "optional": true, "steps": [  "Rest or run 20 min very easy, whichever feels right before the test" ] },
+  { "date": "2027-02-07", "week": 9, "type": "race", "title": "5 km test", "pace": "5:05–5:15", "km": 8.2, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "5 km all out. Expected 25:45–26:00 (5:05–5:15/km)",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-09", "week": 10, "type": "int", "title": "5 × 1 km", "pace": "4:55–5:00", "km": 10.0, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "5 × 1 km at 4:55–5:00/km, with 2:30 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-11", "week": 10, "type": "thr", "title": "20 min threshold", "pace": "5:25", "km": 7.2, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "20 min without a break at 5:25/km",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-13", "week": 10, "type": "easy", "title": "40 min easy", "pace": "6:30–7:00", "km": 6.3, "optional": true, "steps": [  "40 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-02-14", "week": 10, "type": "long", "title": "9 km easy", "pace": "6:30–7:00", "km": 9, "optional": false, "steps": [  "9 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-02-16", "week": 11, "type": "int", "title": "6 × 800 m", "pace": "4:50–4:55", "km": 9.7, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "6 × 800 m at 4:50–4:55/km, with 2 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-18", "week": 11, "type": "thr", "title": "2 × 12 min threshold", "pace": "5:25", "km": 8.2, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "2 × 12 min at 5:25/km, with 2 min easy between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-20", "week": 11, "type": "easy", "title": "40 min easy", "pace": "6:30–7:00", "km": 6.3, "optional": true, "steps": [  "40 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-02-21", "week": 11, "type": "long", "title": "10 km easy", "pace": "6:30–7:00", "km": 10, "optional": false, "steps": [  "10 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-02-23", "week": 12, "type": "int", "title": "Goal pace 3 × 1.6 km", "pace": "5:00", "km": 9.3, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "3 × 1.6 km at 4:55–5:05/km, with 3 min of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-25", "week": 12, "type": "thr", "title": "20 min threshold", "pace": "5:25", "km": 7.2, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "20 min without a break at 5:25/km",  "Cool down: 8 min easy" ] },
+  { "date": "2027-02-27", "week": 12, "type": "easy", "title": "35 min easy", "pace": "6:30–7:00", "km": 5.6, "optional": true, "steps": [  "35 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-02-28", "week": 12, "type": "long", "title": "8 km easy", "pace": "6:30–7:00", "km": 8, "optional": false, "steps": [  "8 km at a calm, easy pace",  "If it feels hard, slow down instead of cutting it short" ] },
+  { "date": "2027-03-02", "week": 13, "type": "int", "title": "4 × 400 m", "pace": "4:55", "km": 5.7, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "4 × 400 m at 4:55/km, with 90 s of easy jogging between",  "Cool down: 8 min easy" ] },
+  { "date": "2027-03-04", "week": 13, "type": "easy", "title": "25 min easy", "pace": "6:30–7:00", "km": 4.1, "optional": false, "steps": [  "25 min easy, at a pace where you can talk",  "4 strides of 20 s at the end" ] },
+  { "date": "2027-03-06", "week": 13, "type": "easy", "title": "20 min easy", "pace": "6:30–7:00", "km": 3.3, "optional": false, "steps": [  "20 min easy, at a pace where you can talk",  "3 strides of 20 s at the end" ] },
+  { "date": "2027-03-08", "week": 14, "type": "race", "title": "Race: 5 km under 25:00", "pace": "5:00", "km": 8.3, "optional": false, "steps": [  "Warm up: 12 min easy",  "3 strides of 20 s, walk back",  "First km at 5:00–5:05, no faster",  "Km 2–4 at 4:55–5:00",  "Last km: everything you have",  "Cool down: 8 min easy" ] }
+ ]
+}

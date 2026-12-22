@@ -21,6 +21,10 @@ A public page with all my Garmin runs. GitHub checks Garmin twice an hour, saves
 
 Buy a domain, then enter it in Settings > Pages > Custom domain and add the DNS records [GitHub lists](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
+## Training program
+
+The sessions are in `site/plan.json`. A session is matched to the run on the same day, or one day before or after. Delete the file to remove the program from the page.
+
 ## Old runs imported into Garmin
 
 Normal syncs only look back 30 days. After importing older runs: Actions > Sync and publish > Run workflow, tick **Fetch the whole history again**.

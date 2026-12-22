@@ -1,4 +1,6 @@
 import { chart, el, showTip, hideTip } from './chart.js';
+import { clock, day, hours, month, num, pace } from './format.js';
+import { program } from './program.js';
 
 const app = document.getElementById('app');
 const DAY = 864e5;
@@ -9,16 +11,7 @@ const ZONES = ['Zone 1, warm up', 'Zone 2, easy', 'Zone 3, aerobic', 'Zone 4, th
 const MIN_DISTANCE = 200; // metres; anything shorter is a watch started by accident
 const WALK = 600; // seconds per km; slower runs would squash the pace and efficiency charts
 const state = { range: '12m', length: 'any', sort: 'when', desc: true, shown: 20 };
-let runs = [], sample = false;
-
-// ---------- formatting ----------
-const pad = n => String(n).padStart(2, '0');
-const num = (v, digits = 0) => v.toLocaleString('en', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const pace = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
-const clock = s => s >= 3600 ? `${Math.floor(s / 3600)}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}` : pace(s);
-const hours = s => `${Math.floor(s / 3600)}h ${pad(Math.floor(s % 3600 / 60))}m`;
-const day = (t, year = true) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: year ? 'numeric' : undefined });
-const month = (t, year) => new Date(t).toLocaleDateString('en-GB', { month: 'short', year: year ? 'numeric' : undefined });
+let runs = [], sample = false, plan = null;
 
 const sum = (list, key) => list.reduce((s, r) => s + (r[key] ?? 0), 0);
 function totals(list) {
@@ -229,6 +222,7 @@ function dashboard() {
       stat('Average heart rate', t.hr ? num(t.hr) : '–', 'bpm', versus(t.hr, before?.hr, v => num(v) + ' bpm')),
       stat('Climb', num(t.elev), 'm', versus(t.elev, before?.elev, v => num(v) + ' m'))),
     el('div', { class: 'grid' }, ...cards.map(c => c.node)),
+    plan ? program(plan, runs) : '',
     el('section', {}, el('h2', {}, 'Runs'), runTable(list)),
     el('section', {}, el('h2', {}, 'All time'), el('div', { class: 'grid' }, year.node, recordsCard())),
   );
@@ -320,10 +314,11 @@ let width = innerWidth, timer;
 addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; clearTimeout(timer); timer = setTimeout(render, 150); } });
 
 try {
-  const response = await fetch('data/runs.json', { cache: 'no-cache' });
+  const [response, planResponse] = await Promise.all([fetch('data/runs.json', { cache: 'no-cache' }), fetch('plan.json', { cache: 'no-cache' }).catch(() => null)]);
   if (!response.ok) throw new Error(response.status);
   const file = await response.json();
   sample = file.sample;
+  if (planResponse?.ok) plan = await planResponse.json();
   runs = file.runs.filter(r => r.dist >= MIN_DISTANCE).map(r => ({ ...r, when: +new Date(r.date), pace: r.time / r.dist * 1000 }));
   render();
 } catch (error) {
