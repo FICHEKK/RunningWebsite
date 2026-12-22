@@ -6,6 +6,8 @@ const RANGES = { '4w': ['Last 4 weeks', 28], '3m': ['Last 3 months', 91], '12m':
 const LENGTHS = { any: ['Any distance', 0, Infinity], short: ['Under 5 km', 0, 5e3], mid: ['5 to 10 km', 5e3, 1e4], long: ['10 to 20 km', 1e4, 2e4], vlong: ['20 km and more', 2e4, Infinity] };
 const BESTS = [['1k', '1 km', 1], ['mile', '1 mile', 1.609344], ['5k', '5 km', 5], ['10k', '10 km', 10], ['half', 'Half marathon', 21.0975], ['marathon', 'Marathon', 42.195]];
 const ZONES = ['Zone 1, warm up', 'Zone 2, easy', 'Zone 3, aerobic', 'Zone 4, threshold', 'Zone 5, maximum'];
+const MIN_DISTANCE = 200; // metres; anything shorter is a watch started by accident
+const WALK = 600; // seconds per km; slower runs would squash the pace and efficiency charts
 const state = { range: '12m', length: 'any', sort: 'when', desc: true, shown: 20 };
 let runs = [], sample = false;
 
@@ -129,14 +131,14 @@ function yearCard() {
   };
   const a = cumulative(year), b = cumulative(year - 1), today = index(now);
   const data = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => ({ i, a: i <= today ? a[i] : null, b: b[i] ?? null }));
-  const at = i => new Date(year, 0, 1 + i);
-  const result = card(`${year} against ${year - 1}`, 'Kilometres since 1 January', box => chart(box, {
-    data, x: d => d.i, zero: true, fmt: v => num(v), label: `Total distance in ${year} and ${year - 1}`, height: 230,
+  const at = i => new Date(year, 0, 1 + i), compare = b.at(-1) > 0;
+  const result = card(compare ? `${year} against ${year - 1}` : `Distance in ${year}`, 'Kilometres since 1 January', box => chart(box, {
+    data, x: d => d.i, zero: true, fmt: v => num(v), label: `Total distance in ${year}`, height: 230,
     xTicks: Array.from({ length: 12 }, (_, m) => ({ x: index(new Date(year, m, 1)), label: month(new Date(year, m, 1)) })),
-    marks: [{ type: 'line', y: d => d.b, color: 'var(--quiet)' }, { type: 'line', y: d => d.a, color: 'var(--blue)' }],
-    tip: d => ({ title: `By ${day(at(d.i), false)}`, rows: [...(d.a !== null ? [[num(d.a) + ' km', year, 'var(--blue)']] : []), [num(d.b ?? 0) + ' km', year - 1, 'var(--quiet)']] }),
+    marks: [...(compare ? [{ type: 'line', y: d => d.b, color: 'var(--quiet)' }] : []), { type: 'line', y: d => d.a, color: 'var(--blue)' }],
+    tip: d => ({ title: `By ${day(at(d.i), false)}`, rows: [...(d.a !== null ? [[num(d.a) + ' km', year, 'var(--blue)']] : []), ...(compare ? [[num(d.b ?? 0) + ' km', year - 1, 'var(--quiet)']] : [])] }),
   }));
-  result.node.querySelector('.plot').before(el('div', { class: 'legend' },
+  if (compare) result.node.querySelector('.plot').before(el('div', { class: 'legend' },
     el('span', {}, el('i', { class: 'line', style: 'background:var(--blue)' }), String(year)),
     el('span', {}, el('i', { class: 'line', style: 'background:var(--quiet)' }), String(year - 1))));
   return result;
@@ -201,10 +203,11 @@ function dashboard() {
     return d ? `${pace(Math.abs(d))} ${d > 0 ? 'faster' : 'slower'}` : 'same as before';
   };
 
-  const beats = r => r.hr && r.dist ? r.dist / (r.hr * r.time / 60) : null;
+  const running = r => r.pace < WALK;
+  const beats = r => r.hr && running(r) ? r.dist / (r.hr * r.time / 60) : null;
   const cards = [
-    volume(list, from, now),
-    trend(list, 'Pace', 'Minutes per km, faster is higher. Line is the 5-run average', r => r.pace, { show: pace, steps: 'pace', invert: true, unit: 'per km' }),
+    volume(list, Math.max(from, runs.at(-1)?.when ?? from), now),
+    trend(list, 'Pace', 'Minutes per km, faster is higher. Line is the 5-run average, walks are left out', r => running(r) && r.pace, { show: pace, steps: 'pace', invert: true, unit: 'per km' }),
     trend(list, 'Heart rate', 'Average beats per minute in each run', r => r.hr, { show: v => num(v), color: 'var(--red)', unit: 'bpm' }),
     trend(list, 'Efficiency', 'Metres covered per 100 heartbeats. Rising means getting fitter', r => beats(r) && beats(r) * 100, { show: v => num(v), unit: 'm per 100 beats' }),
     zonesCard(list),
@@ -321,7 +324,7 @@ try {
   if (!response.ok) throw new Error(response.status);
   const file = await response.json();
   sample = file.sample;
-  runs = file.runs.map(r => ({ ...r, when: +new Date(r.date), pace: r.dist ? r.time / r.dist * 1000 : null }));
+  runs = file.runs.filter(r => r.dist >= MIN_DISTANCE).map(r => ({ ...r, when: +new Date(r.date), pace: r.time / r.dist * 1000 }));
   render();
 } catch (error) {
   console.error(error);

@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.12"
+# requires-python = ">=3.14"
 # dependencies = ["garminconnect==0.3.22", "cryptography>=44"]
 # ///
 """Copy runs from Garmin Connect into site/data.
@@ -173,12 +173,29 @@ def login():
     from getpass import getpass
 
     from cryptography.fernet import Fernet
-    from garminconnect import Garmin
+    from garminconnect import (
+        Garmin,
+        GarminConnectAuthenticationError,
+        GarminConnectConnectionError,
+        GarminConnectTooManyRequestsError,
+    )
 
     email = input("Garmin email: ").strip()
-    password = getpass("Garmin password (nothing shows while you type): ")
+    password = getpass("Garmin password: ", echo_char="*")
+    if not email or not password:
+        sys.exit("Email and password are both needed. Nothing was sent to Garmin.")
+    if not password.isprintable():
+        sys.exit("The password contains a stray key press, often from Ctrl+V. Type it, or paste with a right-click.")
     api = Garmin(email, password, prompt_mfa=lambda: input("Code Garmin sent you: ").strip())
-    api.login()
+    print("Logging in, this can take a minute...")
+    try:
+        api.login()
+    except GarminConnectAuthenticationError as error:
+        sys.exit(f"Garmin rejected the login: {error}")
+    except GarminConnectTooManyRequestsError:
+        sys.exit("Garmin is blocking logins from here for now. Wait an hour before trying again.")
+    except GarminConnectConnectionError as error:
+        sys.exit(f"Could not log in: {error}")
     if not KEY_FILE.exists():
         KEY_FILE.write_text(Fernet.generate_key().decode())
     key = KEY_FILE.read_text().strip()
