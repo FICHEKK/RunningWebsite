@@ -6,6 +6,7 @@
 
     uv run sync.py login   log in once and save the encrypted login
     uv run sync.py         fetch new runs
+    uv run sync.py full    fetch the whole history again, for runs imported into Garmin later
 """
 import json
 import os
@@ -126,7 +127,7 @@ def write_json(path, value):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def sync(api, data=DATA, today=None):
+def sync(api, data=DATA, today=None, full=False):
     from garminconnect import GarminConnectConnectionError, GarminConnectTooManyRequestsError
 
     today = today or date.today()
@@ -135,9 +136,9 @@ def sync(api, data=DATA, today=None):
     fresh_start = not saved.get("runs") or saved.get("sample")
     old = [] if fresh_start else saved["runs"]
 
-    since = "2000-01-01" if fresh_start else (today - timedelta(days=RECENT_DAYS)).isoformat()
+    since = "2000-01-01" if fresh_start or full else (today - timedelta(days=RECENT_DAYS)).isoformat()
     fetched = [convert_run(a) for a in api.get_activities_by_date(since, activitytype="running")]
-    if fresh_start and not fetched:
+    if (fresh_start or full) and not fetched:
         print("Garmin returned no runs; nothing changed.")
         return
     runs = {r["id"]: r for r in old if r["date"][:10] < since}
@@ -220,7 +221,7 @@ def main():
         try:
             api = Garmin()
             api.login(str(store))
-            sync(api)
+            sync(api, full=sys.argv[1:] == ["full"])
         finally:
             # Garmin may replace the login whenever it is used, so always keep the newest one.
             after = store.read_bytes()

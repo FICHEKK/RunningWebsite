@@ -21,6 +21,10 @@ A public page with all my Garmin runs. GitHub checks Garmin twice an hour, saves
 
 Buy a domain, then enter it in Settings > Pages > Custom domain and add the DNS records [GitHub lists](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
+## Old runs imported into Garmin
+
+Normal syncs only look back 30 days. After importing older runs: Actions > Sync and publish > Run workflow, tick **Fetch the whole history again**.
+
 ## If syncing stops
 
 GitHub emails you when a sync fails.
