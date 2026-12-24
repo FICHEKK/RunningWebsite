@@ -1,4 +1,5 @@
 {"runs":[
+{"id":25496746615,"name":"Sveta Nedelja Running","date":"2026-12-24T20:18:20","type":"running","place":"Sveta Nedelja","dist":2232,"time":690,"elev":1,"hr":171,"maxHr":187,"cad":153,"power":368,"cal":154,"load":103,"vo2":47.0,"zones":[26,26,449,165,0],"best":{"1k":272,"mile":491}},
 {"id":25474869573,"name":"Zagreb - Intervali 4 × 800 m","date":"2026-12-22T16:41:08","type":"running","place":"Zagreb","dist":6870,"time":2642,"elev":3,"hr":166,"maxHr":185,"cad":147,"power":279,"cal":537,"load":129,"vo2":46.0,"zones":[29,439,1998,167,0],"best":{"1k":328,"mile":551,"5k":1841}},
 {"id":25455163650,"name":"Zagreb - Dugo 7 km","date":"2026-12-20T16:19:19","type":"running","place":"Zagreb","dist":7004,"time":2674,"elev":16,"hr":177,"maxHr":183,"cad":161,"power":300,"cal":572,"load":129,"vo2":46.0,"zones":[22,44,2372,236,0],"best":{"1k":356,"mile":574,"5k":1851}},
 {"id":25425534113,"name":"Zagreb - Prag 2 × 10 min","date":"2026-12-17T16:15:53","type":"running","place":"Zagreb","dist":6019,"time":2289,"elev":6,"hr":172,"maxHr":188,"cad":155,"power":291,"cal":489,"load":130,"vo2":47.0,"zones":[0,165,2067,54,0],"best":{"1k":346,"mile":560,"5k":1853}},
